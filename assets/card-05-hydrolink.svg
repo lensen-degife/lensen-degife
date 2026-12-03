@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 360" width="452" height="360">
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1e222d"/>
+    </pattern>
+    <clipPath id="diagClip">
+      <rect x="14" y="38" width="424" height="148" rx="5"/>
+    </clipPath>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="451" height="359" rx="8" fill="#0c0d11" stroke="#1e2028"/>
+
+  <!-- Top case strip -->
+  <text x="18" y="24" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#6b7280" letter-spacing="0.8">CASE 05 — hydrolink/mobile</text>
+  <circle cx="386" cy="20.5" r="2.5" fill="#9ca3af"/>
+  <text x="394" y="24" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#6b7280" letter-spacing="0.4">mobile</text>
+
+  <!-- Recessed schematic viewport -->
+  <rect x="14.5" y="38.5" width="423" height="147" rx="5" fill="#07080b" stroke="#161820"/>
+  <g clip-path="url(#diagClip)">
+    <rect x="14" y="38" width="424" height="148" fill="url(#dots)"/>
+    
+      <!-- Mobile frame -->
+      <rect x="40" y="58" width="76" height="98" rx="8" fill="#101218" stroke="#374151" stroke-width="1.3"/>
+      <rect x="52" y="72" width="52" height="16" rx="2" fill="rgba(239,68,68,0.16)" stroke="#ef4444"/>
+      <text x="78" y="83" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8" font-weight="700" fill="#fca5a5">PAY BILL</text>
+      <rect x="52" y="95" width="52" height="12" rx="2" fill="#181b24"/>
+      <rect x="52" y="113" width="52" height="12" rx="2" fill="#181b24"/>
+      <circle cx="78" cy="142" r="3" fill="#4b5563"/>
+
+      <!-- Payment rail -->
+      <path d="M 116 95 L 180 95 L 250 95" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <path d="M 116 125 L 180 125 L 250 125" stroke="#334155" stroke-width="1.3"/>
+
+      <rect x="150" y="74" width="114" height="30" rx="3" fill="#101218" stroke="#ef4444"/>
+      <text x="207" y="92" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" font-weight="700" fill="#f3f4f6">TELEBIRR / CBE</text>
+
+      <rect x="150" y="114" width="114" height="28" rx="3" fill="#101218" stroke="#2d3240"/>
+      <text x="207" y="131" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5" fill="#9ca3af">ISSUE REPORT</text>
+
+      <rect x="292" y="74" width="124" height="68" rx="4" fill="#101218" stroke="#2d3240"/>
+      <text x="354" y="95" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" fill="#d1d5db">NODE + TS API</text>
+      <text x="354" y="112" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5" fill="#6b7280">schedules · sync</text>
+      <text x="354" y="129" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5" fill="#ef4444">● receipt verified</text>
+
+      <text x="40" y="174" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" fill="#6b7280">expo mobile client · typescript backend</text>
+    
+  </g>
+
+  <!-- Title + arrow -->
+  <text x="18" y="220" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f3f4f6" letter-spacing="-0.4">HydroLink</text>
+  <text x="432" y="218" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#9ca3af">↗</text>
+
+  <!-- Subtitle -->
+  <text x="18" y="240" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#6b7280" letter-spacing="0.4">05 · Mobile utility platform</text>
+
+  <!-- Description -->
+  <text x="18" y="274" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9ca3af">React Native app for water payments, schedules, and issue</text>
+<text x="18" y="291" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9ca3af">reporting backed by Node.js/TypeScript and Telebirr/CBE rails.</text>
+
+  <!-- Tech pills -->
+  <rect x="18" y="318" width="96" height="22" rx="3" fill="#13151b" stroke="#262933"/><text x="66.0" y="332.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#cbd5e1">React Native</text><rect x="121" y="318" width="83" height="22" rx="3" fill="#13151b" stroke="#262933"/><text x="162.5" y="332.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#cbd5e1">TypeScript</text><rect x="211" y="318" width="48" height="22" rx="3" fill="#13151b" stroke="#262933"/><text x="235.0" y="332.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#cbd5e1">Expo</text><rect x="266" y="318" width="83" height="22" rx="3" fill="#13151b" stroke="#262933"/><text x="307.5" y="332.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#cbd5e1">PostgreSQL</text>
+</svg>
