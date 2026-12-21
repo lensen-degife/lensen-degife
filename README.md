@@ -12,8 +12,12 @@
 <a href="https://lensen-degife.vercel.app/#projects"><img src="./assets/section-work.svg" width="100%" alt="01 Work" /></a>
 
 <p>
+  <a href="https://github.com/lensen-degife/verifayda-sdk"><img src="./assets/cards/verifayda-view.svg" width="49%" alt="VeriFayda SDK: zero-proxy, Edge-compatible TypeScript SDK for Ethiopia's VeriFayda 2.0 OIDC" /></a>
+  <a href="https://github.com/lensen-degife/Ai-commerce"><img src="./assets/cards/aicommerce-view.svg" width="49%" alt="Ethio Sub Market: AI subscription marketplace and transparency index for Ethiopia" /></a>
+</p>
+<p>
   <a href="https://github.com/lensen-degife/ghostproof"><img src="./assets/cards/ghostproof-view.svg" width="49%" alt="GhostProof: fail-closed freelance escrow on Solana Devnet with a 5-layer anti-injection AI referee" /></a>
-  <a href="https://github.com/lensen-degife/Task_and_Project_Managment_api"><img src="./assets/cards/planwithme-view.svg" width="49%" alt="PlanWithMe: task and project platform with Express REST API, JWT permissions, and Neon Postgres" /></a>
+  <a href="https://github.com/lensen-degife/PlanWithMe"><img src="./assets/cards/planwithme-view.svg" width="49%" alt="PlanWithMe: task and project platform with Express REST API, JWT permissions, and Neon Postgres" /></a>
 </p>
 <p>
   <a href="https://github.com/lensen-degife/study-support-ai"><img src="./assets/cards/studysupport-view.svg" width="49%" alt="Study-Support AI: AI tutoring platform with syllabus-grounded guidance and diagnostic quizzes" /></a>
@@ -30,7 +34,7 @@
 
 <a href="https://lensen-degife.vercel.app/#skills"><img src="./assets/section-toolkit.svg" width="100%" alt="03 Toolkit" /></a>
 
-<a href="https://lensen-degife.vercel.app/#skills"><img src="./assets/toolkit.svg" width="100%" alt="Toolkit: Node.js, Express.js, Spring Boot, React, Next.js, React Native, TypeScript, Java, Python, C++, PostgreSQL, MySQL, MongoDB, Docker, Git, Vercel, Render." /></a>
+<a href="https://lensen-degife.vercel.app/#skills"><img src="./assets/toolkit.svg" width="100%" alt="Toolkit: Node.js, Express.js, FastAPI, Spring Boot, React, Next.js, React Native, TypeScript, Python, Java, C++, PostgreSQL, Docker, Git." /></a>
 
 <img src="./assets/section-activity.svg" width="100%" alt="04 Activity" />
 

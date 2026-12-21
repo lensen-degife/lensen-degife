@@ -7,13 +7,13 @@
 <path d="M338.5 0V168" stroke="#1f2327"/>
 <rect x="364" y="26" width="157.6" height="28" rx="3" fill="#0a0b0c" stroke="#1f2327"/><text x="377.0" y="44.5" class="monob" font-size="12" fill="#e7e8e9" text-anchor="start" >vercel</text><text x="434.6" y="44.5" class="mono" font-size="12" fill="#878d93" text-anchor="start" >web client</text><path d="M378 55V71" stroke="#878d93" stroke-dasharray="2 3"/><rect x="364" y="72" width="179.2" height="28" rx="3" fill="#0a0b0c" stroke="#1f2327"/><text x="377.0" y="90.5" class="monob" font-size="12" fill="#e7e8e9" text-anchor="start" >render</text><text x="434.6" y="90.5" class="mono" font-size="12" fill="#878d93" text-anchor="start" >express + zod</text><path d="M378 101V117" stroke="#878d93" stroke-dasharray="2 3"/><rect x="364" y="118" width="164.8" height="28" rx="3" fill="#ff4438" stroke="#ff4438"/><text x="377.0" y="136.5" class="monob" font-size="12" fill="#e7e8e9" text-anchor="start" >neon pg</text><text x="441.8" y="136.5" class="mono" font-size="12" fill="#e7e8e9" text-anchor="start" >prisma orm</text>
 </svg>
-<text x="20.0" y="23.0" class="monob" font-size="11.5" fill="#e7e8e9" text-anchor="start" >VIEW 02</text>
-<text x="75.2" y="23.0" class="mono" font-size="11.5" fill="#878d93" text-anchor="start" >· task_management_api</text>
+<text x="20.0" y="23.0" class="monob" font-size="11.5" fill="#e7e8e9" text-anchor="start" >VIEW 04</text>
+<text x="75.2" y="23.0" class="mono" font-size="11.5" fill="#878d93" text-anchor="start" >· PlanWithMe/api</text>
 <circle class="blink" cx="544.4" cy="19" r="3" fill="#ff4438"/>
 <text x="580.0" y="23.0" class="mono" font-size="11.5" fill="#878d93" text-anchor="end" >live</text>
 <path d="M0 36.5H600M0 204.5H600" stroke="#1f2327"/>
 <text x="28.0" y="250.0" class="bold" font-size="28" fill="#e7e8e9" text-anchor="start" letter-spacing="-.6">PlanWithMe</text>
-<text x="28.0" y="274.0" class="mono" font-size="12" fill="#878d93" text-anchor="start" >02 · Full-stack task &amp; project API</text>
+<text x="28.0" y="274.0" class="mono" font-size="12" fill="#878d93" text-anchor="start" >04 · Full-stack task &amp; project API</text>
 <path d="M556 244L570 230M559 230H570V241" stroke="#878d93" stroke-width="1.6"/>
 <text x="28.0" y="306.0" class="sans" font-size="15" fill="#a9aeb3" text-anchor="start" >Task and project platform with React client, Express/TypeScript</text><text x="28.0" y="328.0" class="sans" font-size="15" fill="#a9aeb3" text-anchor="start" >REST API, JWT permissions, Zod validation, and Neon Postgres.</text>
 <rect x="28.0" y="336" width="89.0" height="24" rx="3" stroke="#1f2327" fill="#101214"/><text x="38.0" y="352.0" class="mono" font-size="11.5" fill="#a9aeb3" text-anchor="start" >TypeScript</text><rect x="123.0" y="336" width="68.3" height="24" rx="3" stroke="#1f2327" fill="#101214"/><text x="133.0" y="352.0" class="mono" font-size="11.5" fill="#a9aeb3" text-anchor="start" >Express</text><rect x="197.3" y="336" width="61.4" height="24" rx="3" stroke="#1f2327" fill="#101214"/><text x="207.3" y="352.0" class="mono" font-size="11.5" fill="#a9aeb3" text-anchor="start" >Prisma</text><rect x="264.7" y="336" width="89.0" height="24" rx="3" stroke="#1f2327" fill="#101214"/><text x="274.7" y="352.0" class="mono" font-size="11.5" fill="#a9aeb3" text-anchor="start" >PostgreSQL</text>

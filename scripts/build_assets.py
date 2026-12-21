@@ -158,14 +158,14 @@ def header():
         )
     tracks = ""
     for x, y, bw, bh, depth, name in [
-        (520, 150, 130, 90, 0.16, "api-gateway 12ms"),
-        (760, 128, 86, 60, 0.14, "solana 0.4s"),
-        (930, 92, 62, 46, 0.12, "neon-pg 8ms"),
+        (520, 150, 130, 90, 0.16, "verifayda oidc"),
+        (760, 128, 86, 60, 0.14, "fastapi 14ms"),
+        (930, 92, 62, 46, 0.12, "solana 0.4s"),
     ]:
         shape, (lx, ly) = cuboid(x, y, bw, bh, vp, depth, rng)
         tracks += f'<g class="trk">{shape}{label(lx - 0.9, ly - 1, name)}</g>'
     svc, (px, py) = cuboid(1046, 84, 24, 38, vp, 0.1, rng, 55)
-    tracks += f'<g class="ped">{svc}{label(px - 0.9, py - 1, "spring 200")}</g>'
+    tracks += f'<g class="ped">{svc}{label(px - 0.9, py - 1, "neon-pg 8ms")}</g>'
 
     frames = "".join(
         f'<g class="fr" style="animation-delay:{i * 0.1:.1f}s">{text(56, 78, f"slot {4900 + i:06d} · 10 Hz", 13, "mono", SOFT)}</g>'
@@ -201,8 +201,8 @@ def header():
 <circle class="blink" cx="60" cy="52" r="3.5" fill="{ACCENT}"/>
 {text(72, 56.5, "lensen-degife / stack_map", 13, "mono", SOFT)}
 {frames}
-<g class="t3">{text(56, 100, "services 8", 13, "mono", SOFT)}</g>
-<g class="t4">{text(56, 100, "services 9", 13, "mono", SOFT)}</g>
+<g class="t3">{text(56, 100, "systems 10", 13, "mono", SOFT)}</g>
+<g class="t4">{text(56, 100, "systems 11", 13, "mono", SOFT)}</g>
 <rect x="56" y="321" width="9" height="9" fill="{ACCENT}"/>
 {text(76, 330, "full-stack & backend engineer · CS student · Addis Ababa", 14, "mono", MUTED)}
 {text(52, 404, "Lensen Degife", 88, "bold", INK, extra='letter-spacing="-3.5"')}
@@ -272,6 +272,127 @@ def halftone(width, height, blobs, spacing=7, gain=2.9, base=0.35):
     return "".join(out)
 
 
+def verifayda():
+    steps = [
+        (28, 50, "@verifayda/client", "PKCE S256 redirect"),
+        (28, 104, "@verifayda/server", "RS256 assertion + JWKS"),
+    ]
+    blocks = ""
+    for i, (x, y, pkg, detail) in enumerate(steps):
+        hl = i == 1
+        blocks += (
+            f'<g class="f" style="animation-delay:{i * 0.4:.2f}s">'
+            f'<rect x="{x}" y="{y}" width="176" height="40" rx="3" fill="{BG}" stroke="{ACCENT if hl else RULE}"/>'
+            + text(x + 12, y + 17, pkg, 10.5, "monob", ACCENT if hl else INK)
+            + text(x + 12, y + 32, detail, 10, "mono", MUTED)
+            + "</g>"
+        )
+    log = [
+        ("pkce", "S256 code_challenge"),
+        ("sign", "RS256 client_assertion"),
+        ("oidc", "fayda eSignet /token"),
+        ("jwks", "id_token verified"),
+        ("norm", "claims #en / #am"),
+        ("mode", "zero-proxy edge ok"),
+    ]
+    rows, keys = "", ""
+    for i, (verb, detail) in enumerate(log):
+        y = 46 + i * 19
+        last = i == len(log) - 1
+        rows += (
+            f'<g class="l{i}">'
+            + text(350, y, f"{i + 1:02d}", 11, "monob", MUTED)
+            + text(374, y, verb, 11, "mono", ACCENT if last else INK)
+            + text(420, y, detail, 11, "mono", ACCENT if last else SOFT)
+            + "</g>"
+        )
+        keys += f".l{i}{{animation:l{i} 6s steps(1) infinite}}@keyframes l{i}{{0%{{opacity:0}}{(i + 1) * 12}%{{opacity:1}}}}"
+    cursor_x = 420 + text_width(log[-1][1] + " ", 11, "mono")
+    panel = f"""
+{text(28, 28, "MOSIP eSignet OIDC · Proclamation 1284/2023", 10.5, "mono", MUTED)}
+{blocks}
+<path class="flow" d="M204 70H268V124H204" stroke="{ACCENT}" stroke-width="1.4"/>
+<rect x="234" y="84" width="84" height="26" rx="2" fill="{ACCENT}"/>
+{text(276, 101, "ZERO PROXY", 9.5, "monob", INK, "middle")}
+<path d="M330.5 0V{PANEL_H}" stroke="{RULE}"/>
+{text(350, 22, "OIDC · EDGE VERIFICATION", 10, "mono", MUTED, extra='letter-spacing=".8"')}
+{rows}
+<rect class="blink" x="{cursor_x:.1f}" y="{46 + 5 * 19 - 9}" width="6" height="11" fill="{ACCENT}"/>
+"""
+    css = (
+        ".flow{stroke-dasharray:3 4;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-14}}"
+        ".f{animation:f 2.6s steps(1) infinite}@keyframes f{0%{opacity:1}85%{opacity:.5}}"
+        + keys
+    )
+    card(
+        "verifayda",
+        "VIEW 01",
+        "verifayda-sdk/oidc",
+        "edge",
+        "VeriFayda SDK",
+        "01 · Identity & OIDC SDK",
+        [
+            "Zero-proxy, Edge-compatible TypeScript SDK for Ethiopia's",
+            "VeriFayda 2.0 OIDC with PKCE, RS256 assertions, and JWKS.",
+        ],
+        ["TypeScript", "OIDC", "RS256", "Web Crypto"],
+        panel,
+        css,
+    )
+
+
+def aicommerce():
+    cols = [
+        ("INGEST · TELETHON", ["t.me/ethio_subs", "Seller submission", "Channel stream"]),
+        ("NORMALIZE · ETB/USD", ["ChatGPT Plus · 30d", "Claude Pro · 30d", "Gemini Adv · 30d"]),
+        ("SCORE → TRUST", ["Score 94 · verified", "Score 88 · escrow", "Score 28 · risk flag"]),
+    ]
+    x0, col_w, gap, row_y, row_h = 20, 176, 16, 50, 26
+    out, pos = "", {}
+    for ci, (head, items) in enumerate(cols):
+        x = x0 + ci * (col_w + gap)
+        out += text(x, 40, head, 10, "mono", MUTED, extra='letter-spacing=".8"')
+        for ri, d in enumerate(items):
+            y = row_y + ri * row_h
+            pos[(ci, ri)] = (x, y)
+            hl = ri == 0
+            out += (
+                f'<rect x="{x}" y="{y}" width="{col_w}" height="21" rx="2" fill="#16191c" '
+                f'stroke="{ACCENT if hl else RULE}"/>'
+                + text(x + 8, y + 14.5, str(ri + 1), 10.5, "mono", MUTED)
+                + text(x + 22, y + 14.5, d, 11, "sans", INK if hl else SOFT)
+            )
+    links = ""
+    for src in (0, 1):
+        x1, y1 = pos[(src, 0)]
+        x2, y2 = pos[(src + 1, 0)]
+        x1, y1, y2 = x1 + col_w, y1 + 10.5, y2 + 10.5
+        mx = (x1 + x2) / 2
+        links += f'<path class="flow" d="M{x1} {y1}C{mx} {y1} {mx} {y2} {x2} {y2}" stroke="{ACCENT}" stroke-width="1.4"/>'
+    panel = f"""
+{text(20, 20, "market: Ethio Sub Market · ETB/USD rate index + scam check", 10.5, "mono", SOFT)}
+{links}
+{out}
+{text(20, PANEL_H - 10, "fastapi · telethon worker · neon postgres · pytest", 10, "mono", MUTED)}
+"""
+    css = ".flow{stroke-dasharray:3 4;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-14}}"
+    card(
+        "aicommerce",
+        "VIEW 02",
+        "Ai-commerce/market",
+        "live",
+        "Ethio Sub Market",
+        "02 · AI subscription index",
+        [
+            "Marketplace and transparency index for AI subscriptions in",
+            "Ethiopia with FastAPI, Telethon scraping, and trust scoring.",
+        ],
+        ["FastAPI", "Next.js", "PostgreSQL", "Telethon"],
+        panel,
+        css,
+    )
+
+
 def ghostproof():
     vault_y = 112
     steps = [(134, 78), (148, 78)]
@@ -320,11 +441,11 @@ def ghostproof():
     css = ".att{animation:att 1.6s ease-in-out infinite}@keyframes att{50%{opacity:.35}}" + keys
     card(
         "ghostproof",
-        "VIEW 01",
+        "VIEW 03",
         "ghostproof/escrow",
         "devnet",
         "GhostProof",
-        "01 · AI-referee escrow",
+        "03 · AI-referee escrow",
         [
             "Fail-closed freelance escrow on Solana Devnet with a 5-layer",
             "anti-injection AI referee and two-step 50/50 SOL release.",
@@ -382,11 +503,11 @@ def planwithme():
     )
     card(
         "planwithme",
-        "VIEW 02",
-        "task_management_api",
+        "VIEW 04",
+        "PlanWithMe/api",
         "live",
         "PlanWithMe",
-        "02 · Full-stack task & project API",
+        "04 · Full-stack task & project API",
         [
             "Task and project platform with React client, Express/TypeScript",
             "REST API, JWT permissions, Zod validation, and Neon Postgres.",
@@ -437,11 +558,11 @@ def studysupport():
     css = ".flow{stroke-dasharray:3 4;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-14}}"
     card(
         "studysupport",
-        "VIEW 03",
+        "VIEW 05",
         "study-support/tutor",
         "live",
         "Study-Support AI",
-        "03 · AI tutoring & diagnostics",
+        "05 · AI tutoring & diagnostics",
         [
             "AI tutoring platform with syllabus-grounded guidance, diagnostic",
             "assessments, mastery analytics, and exam-integrity tracking.",
@@ -496,11 +617,11 @@ def stockflow():
     )
     card(
         "stockflow",
-        "VIEW 04",
+        "VIEW 06",
         "stockflow/inventory",
         "live",
         "StockFlow Lite",
-        "04 · Full-stack inventory system",
+        "06 · Full-stack inventory system",
         [
             "Inventory web app with responsive React UI, Express REST APIs,",
             "normalized PostgreSQL transactions, auth, and reorder alerts.",
@@ -545,11 +666,11 @@ def hydrolink():
     )
     card(
         "hydrolink",
-        "VIEW 05",
+        "VIEW 07",
         "hydrolink/mobile",
         "mobile",
         "HydroLink",
-        "05 · Mobile utility platform",
+        "07 · Mobile utility platform",
         [
             "React Native app for water payments, schedules, and issue",
             "reporting backed by Node.js/TypeScript and Telebirr/CBE rails.",
@@ -591,11 +712,11 @@ def productapi():
     )
     card(
         "productapi",
-        "VIEW 06",
+        "VIEW 08",
         "product-service/api",
         "service",
         "Product Service API",
-        "06 · Backend microservice (Java)",
+        "08 · Backend microservice (Java)",
         [
             "RESTful catalog microservice built in Java with Spring Boot,",
             "PostgreSQL persistence, Docker packaging, and Swagger docs.",
@@ -683,11 +804,11 @@ def experience():
 def toolkit():
     w = 1200
     rows = [
-        ("BACKEND AND APIS", "Node.js, Express.js, Spring Boot, REST APIs, JWT Auth, Prisma ORM, Zod Validation, Swagger"),
+        ("BACKEND AND APIS", "Node.js, Express.js, FastAPI, Spring Boot, REST APIs, JWT Auth, OIDC, Prisma ORM, Zod, Swagger"),
         ("FRONTEND AND MOBILE", "React, Next.js, React Native, Expo, TypeScript, Tailwind CSS, HTML5, CSS3"),
-        ("PROGRAMMING", "TypeScript, JavaScript (ES6+), Java, Python, C++ and SQL"),
-        ("DATABASES", "PostgreSQL, Neon PostgreSQL, MySQL, MongoDB, Microsoft SQL Server"),
-        ("CLOUD AND TOOLING", "Git, GitHub, Docker, Vercel, Render, Supabase, Insomnia, Vite, Maven"),
+        ("PROGRAMMING", "TypeScript, JavaScript (ES6+), Python, Java, C++ and SQL"),
+        ("DATABASES", "PostgreSQL, Neon PostgreSQL, MySQL, MongoDB, SQLite, Microsoft SQL Server"),
+        ("CLOUD AND TOOLING", "Git, GitHub, Docker, Vercel, Render, Supabase, Telethon, Pytest, Insomnia, Vite"),
     ]
     value_x, y, out = 300, 20, ""
     for i, (key, value) in enumerate(rows):
@@ -713,7 +834,7 @@ def toolkit():
 
 if __name__ == "__main__":
     write("header-stack.svg", header())
-    for build in (ghostproof, planwithme, studysupport, stockflow, hydrolink, productapi):
+    for build in (verifayda, aicommerce, ghostproof, planwithme, studysupport, stockflow, hydrolink, productapi):
         build()
     for number, name in (("01", "WORK"), ("02", "EXPERIENCE"), ("03", "TOOLKIT"), ("04", "ACTIVITY")):
         section(number, name)
